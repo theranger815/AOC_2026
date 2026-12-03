@@ -1,5 +1,6 @@
 use std::env;
 use std::fs;
+use std::thread::current;
 // use std::io;
 // use std::io::Read;
 // use std::path;
@@ -50,6 +51,7 @@ fn main() {
     let mut distance: u32 = 0;
 
     //Establish store of directions for part 2 solutions
+    let mut number_of_directions: usize = 0;
     let mut stored_directions: Vec<DirectionStore> = Vec::with_capacity(6);
     //Populate stored_directions with custom struct DirectionStore
     for iter in 1..=6 {
@@ -63,7 +65,7 @@ fn main() {
     for direction in directions_coded {
         /* Update stored_directions collection with valid number*/
         stored_directions[(direction - 1) as usize].number += 1;
-
+        number_of_directions += 1;
         //PART ONE logic
 
         match direction {
@@ -81,25 +83,70 @@ fn main() {
 
     //Beginning of part 2 solution
 
-    for direction in stored_directions {
+    for direction in stored_directions.iter() {
         println!(
             "Debug: direction {} has {} directions stored",
             direction.direction, direction.number
         )
     }
 
-    // let path = path::Path::new(&filename);
+    distance = 0;
+    current_direction = 1;
 
-    // let mut open_file = match fs::File::open(path) {
-    //     Err(code) => panic!("file {} gave error{}", filename, code),
-    //     Ok(file) => file,
-    // };
-    // let mut buffer = [0; 10];
-    // let n = open_file.read(&mut buffer);
+    while number_of_directions > 0 {
+        //Check if max distance direction is availalbe
+        match current_direction as usize {
+            direction if stored_directions[direction - 1].number > 0 => {
+                stored_directions[direction - 1].number -= 1;
+                distance += 6;
+                number_of_directions -= 1;
+                continue;
+            }
+            _ => println!("Debug: reached end of {} values", current_direction),
+        }
+        for iter in 1..6 {
+            let new_direction: u8;
+            match current_direction > iter {
+                true => new_direction = current_direction - iter,
+                false => new_direction = current_direction + (6 - iter),
+            }
+            /*Check if there is any of a specific direction remaining */
+            if stored_directions[(new_direction as usize) - 1].number == 0 {
+                continue;
+            }
+            //Update directions store
+            stored_directions[(new_direction as usize) - 1].number -= 1;
+            number_of_directions -= 1;
+            //Perform logic to determine distance added
+            match new_direction {
+                new_direction if new_direction > current_direction => {
+                    distance += (new_direction - current_direction) as u32
+                }
+                new_direction if new_direction < current_direction => {
+                    distance += (6 + new_direction - current_direction) as u32
+                }
+                _ => panic!("Debug: Should never reach this segment"),
+            }
+            current_direction = new_direction;
+            break;
+        }
+    }
 
-    println!(
-        "Bytes read {} \n Resulting text: {:?}",
-        directions.len(),
-        directions
-    );
+    println!("Part 2 solution distance is {}", distance);
+    // println!(
+    //     "Bytes read {} \n Resulting text: {:?}",
+    //     directions.len(),
+    //     directions
+    // );
 }
+
+/* useless file read code */
+
+// let path = path::Path::new(&filename);
+
+// let mut open_file = match fs::File::open(path) {
+//     Err(code) => panic!("file {} gave error{}", filename, code),
+//     Ok(file) => file,
+// };
+// let mut buffer = [0; 10];
+// let n = open_file.read(&mut buffer);
