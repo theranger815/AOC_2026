@@ -130,16 +130,12 @@ fn main() {
         panic!("Debug: {} does not exist", filename)
     };
     //
-    //
     //Establish runtime variables
     let square_max_height = input_vectors.len();
     let mut square_num: usize = 0;
     let mut part_1_square_num: usize = 0;
     let mut x: usize = 0;
     let mut y: usize = 0;
-    //
-    //
-    //
     //
     while y < square_max_height - 1 {
         //Evaluate if you need to go to a new line
