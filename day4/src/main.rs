@@ -1,29 +1,19 @@
 use std::env;
 use std::fs;
-// use std::slice::Iter;
-// use std::string;
-// #[derive(Debug, Clone, Copy)]
-// struct CartesianIterator {
-//     x: usize,
-//     y: usize,
-// }
-// fn create_cartesian_iterator(
-//     iterator_1: impl Iterator<Item = usize>,
-//     iterator_2: impl Iterator<Item = usize>,
-// ) -> impl Iterator<Item = CartesianIterator> {
-//     let mut cartesian_vector: Vec<CartesianIterator> = Vec::new();
-//     // let iter_1: Vec<usize> = iterator_1.collect();
-//     let iter_2: Vec<usize> = iterator_2.collect();
-//     for y in iterator_1 {
-//         for x in &iter_2 {
-//             cartesian_vector.push(CartesianIterator { x: *x, y: y });
-//         }
-//     }
-//     cartesian_vector.into_iter()
-// }
+use std::slice::Iter;
+use std::string;
 //
 //
-// pattern_str must be at least length 1
+//
+macro_rules! debug_println {
+    ($($arg:tt)*) => {
+        #[cfg(debug_assertions)]
+        {
+            println!($($arg)*);
+        }
+    };
+}
+/*pattern_str must be at least length 1*/
 fn pattern_builder(pattern_str: &str, length: usize) -> String {
     let mut output: String = String::new();
     //Start pattern with first byte
@@ -35,7 +25,6 @@ fn pattern_builder(pattern_str: &str, length: usize) -> String {
         if let Some(char) = pattern_str.chars().nth(output.len() % pattern_str.len()) {
             output.push(char);
         }
-        // output.push(pattern_str.chars().nth();
     }
 
     output
@@ -99,12 +88,12 @@ fn create_optimized_solution(line_input: &str) -> String {
     let unoptimized_solution: String = create_unoptimized_solution(line_input);
     let mut optimized_solution: String = "".to_string();
 
-    // println!("Debug: line is {}", line_input);
+    debug_println!("Debug: line is {}", line_input);
 
-    // println!(
-    //     "DEBUG: unoptimized_solution is \"{}\"",
-    //     unoptimized_solution
-    // );
+    debug_println!(
+        "DEBUG: unoptimized_solution is \"{}\"",
+        unoptimized_solution
+    );
 
     //Case check, if unoptimized_solution is already optimized if length is 1
     if unoptimized_solution.len() == 1 {
@@ -154,12 +143,9 @@ fn main() {
 
     /* part 1 logic*/
     for line in input_vectors.iter() {
-        // let len = line.len();
         biginput.push_str(line);
         let output_solution: String = create_optimized_solution(line);
         instruction_count += output_solution.len();
-
-        // println!("Debug: pattern is {}\n", output_solution);
 
         solutions.push(output_solution);
     }
@@ -167,8 +153,8 @@ fn main() {
     println!("Part 1 solution is {}", instruction_count);
 
     //Part two begins here
-    println!("Debug: input length is {}", biginput.len());
+    debug_println!("Debug: input length is {}", biginput.len());
     let output_solution: String = create_optimized_solution(&biginput);
-    println!("Debug: pattern is {}\n", output_solution);
+    debug_println!("Debug: pattern is {}\n", output_solution);
     println!("Part 2 solution is {}", output_solution.len());
 }
