@@ -99,12 +99,12 @@ fn create_optimized_solution(line_input: &str) -> String {
     let unoptimized_solution: String = create_unoptimized_solution(line_input);
     let mut optimized_solution: String = "".to_string();
 
-    println!("Debug: line is {}", line_input);
+    // println!("Debug: line is {}", line_input);
 
-    println!(
-        "DEBUG: unoptimized_solution is \"{}\"",
-        unoptimized_solution
-    );
+    // println!(
+    //     "DEBUG: unoptimized_solution is \"{}\"",
+    //     unoptimized_solution
+    // );
 
     //Case check, if unoptimized_solution is already optimized if length is 1
     if unoptimized_solution.len() == 1 {
@@ -150,15 +150,25 @@ fn main() {
     };
     let mut instruction_count: usize = 0;
     let mut solutions: Vec<String> = vec!["Debug".to_string(); 1];
+    let mut biginput = String::new(); //big string for part 2, not used during part 1 
 
+    /* part 1 logic*/
     for line in input_vectors.iter() {
         // let len = line.len();
+        biginput.push_str(line);
         let output_solution: String = create_optimized_solution(line);
         instruction_count += output_solution.len();
-        println!("Debug: pattern is {}\n", output_solution);
+
+        // println!("Debug: pattern is {}\n", output_solution);
 
         solutions.push(output_solution);
     }
 
     println!("Part 1 solution is {}", instruction_count);
+
+    //Part two begins here
+    println!("Debug: input length is {}", biginput.len());
+    let output_solution: String = create_optimized_solution(&biginput);
+    println!("Debug: pattern is {}\n", output_solution);
+    println!("Part 2 solution is {}", output_solution.len());
 }
