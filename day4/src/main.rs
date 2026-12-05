@@ -35,18 +35,19 @@ fn pattern_checker(pattern_to_check: &str, check_string: &str) -> (bool, String)
 
     for (indice, character_in_string) in check_string.char_indices() {
         //buiilt this into a Vec<char> because this is easier to indice
-        let built_pattern: Vec<char> = pattern_builder(&possible_pattern_perm, check_string.len())
-            .chars()
-            .collect();
+        let built_pattern: Vec<char> = possible_pattern_perm.chars().collect();
+        // pattern_builder(&possible_pattern_perm, check_string.len())
+        //     .chars()
+        //     .collect();
 
         match character_in_string {
             //if the pattern and string to check matcch, continue to next char
-            character if character == (built_pattern[indice]) => (),
+            character if character == (built_pattern[indice % possible_pattern_perm.len()]) => (),
             //If the character we are checking is a ?, it does not matter and continue to next char
             '?' => (),
             //If the character we are checking matches to a ? in the built pattern, change that
             //specific indice in the pattern to the character and continue to next char
-            character if built_pattern[indice] == '?' => {
+            character if built_pattern[indice % possible_pattern_perm.len()] == '?' => {
                 let range = (indice % possible_pattern_perm.len())
                     ..((indice % possible_pattern_perm.len()) + 1);
                 possible_pattern_perm.replace_range(range, &character.to_string());
